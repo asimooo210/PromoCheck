@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101b">
+<title>PromoCheck — Discord</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0c14;--panel:#171624;--panel2:#201e31;--line:#302d45;--text:#f4f2ff;--muted:#a5a1bc;--purple:#8b5cf6;--blue:#5865f2;--green:#36d399;--red:#fb7185;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29204d 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:30px 18px 70px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 8px 30px #7650e755}.brand h1{font-size:20px;margin:0}.brand small{color:var(--muted)}
+.hero{text-align:center;margin:24px auto 28px}.hero h2{font-size:clamp(28px,5vw,43px);line-height:1.12;margin:0 0 12px;letter-spacing:-1.3px}.grad{background:linear-gradient(90deg,#b99aff,#7b9cff);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:650px;margin:auto}
+.panel{background:linear-gradient(180deg,#1b1929,#151421);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0004}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.toolbar strong{font-size:15px}.hint{font-size:12px;color:var(--muted)}
+textarea{width:100%;min-height:190px;resize:vertical;border:1px solid #39354f;border-radius:13px;background:#100f19;color:var(--text);padding:16px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf622}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:750;color:white;cursor:pointer;background:var(--panel2);border:1px solid var(--line);transition:.15s}.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.primary{background:linear-gradient(100deg,#7650df,#5865f2);border:0;flex:1;min-width:180px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.file{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:#171624;border:1px solid var(--line);border-radius:15px;padding:15px}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font-size:25px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}.progress-wrap{height:8px;background:#29263a;border-radius:20px;overflow:hidden;margin:12px 0 6px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--purple),#4f8dff);transition:width .2s}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.result-card{background:#171624;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.result-head{padding:14px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:8px}.result-head h3{font-size:14px;margin:0}.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:#302a40;color:var(--muted)}.valid .pill{color:var(--green);background:#12352e}.invalid .pill{color:var(--red);background:#3a202a}.unknown .pill{color:var(--amber);background:#3b3219}.list{max-height:340px;overflow:auto}.item{padding:11px 13px;border-bottom:1px solid #29263a;display:flex;align-items:flex-start;gap:9px}.item:last-child{border:0}.item-main{min-width:0;flex:1}.url{font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;color:#e5e0ff}.detail{font-size:11px;color:var(--muted);margin-top:4px}.copy{flex:none;padding:7px 9px;border-radius:8px;background:#29263a;border:1px solid #403b59;color:#eee;font-size:11px;cursor:pointer}.empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:12px}
+.notice{color:var(--muted);font-size:12px;margin:18px 2px 0}.notice b{color:#d8d2ff}
+@media(max-width:700px){.wrap{padding:20px 12px 45px}.panel{padding:15px}.stats{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:1fr}.hero{margin:18px auto 22px}.stat{padding:12px}.stat b{font-size:22px}}
+</style></head>
+<body><main class="wrap">
+<header class="brand"><div class="logo">P</div><div><h1>PromoCheck</h1><small>Discord promotion verifier</small></div></header>
+<section class="hero"><h2>Vérifie tes liens <span class="grad">Discord</span></h2><p>Colle tes promotions, lance l’analyse et récupère les liens confirmés par la réponse de Discord. Jusqu’à 1 000 liens par analyse.</p></section>
+<section class="panel">
+ <div class="toolbar"><strong>① Colle tes liens promotionnels</strong><span class="hint">Les doublons sont supprimés automatiquement</span></div>
+ <textarea id="input" placeholder="Colle ici ton texte avec tes liens&#10;https://promos.discord.gg/xxxxxxxxxxxxxxxxxxxxxxxx"></textarea>
+ <div class="actions">
+  <label class="btn" for="file">Importer un fichier TXT</label><input class="file" id="file" type="file" accept=".txt,text/plain">
+  <button class="btn" id="clear">Effacer</button>
+  <button class="btn primary" id="start">Lancer la vérification</button>
+ </div>
+ <div class="progress-wrap"><div class="progress" id="bar"></div></div><div class="progress-label"><span id="state">En attente</span><span id="pct">0 %</span></div>
+</section>
+<section class="stats">
+ <div class="stat"><span>Liens analysés</span><b id="total">0</b></div>
+ <div class="stat"><span>Liens valides</span><b id="validN" style="color:var(--green)">0</b></div>
+ <div class="stat"><span>Liens invalides</span><b id="invalidN" style="color:var(--red)">0</b></div>
+ <div class="stat"><span>Vérification impossible</span><b id="unknownN" style="color:var(--amber)">0</b></div>
+</section>
+<div class="toolbar"><strong>② Résultats de l’analyse</strong><button class="btn" id="export" disabled>Exporter les liens valides (.txt)</button></div>
+<section class="results">
+ <div class="result-card valid"><div class="result-head"><h3>✅ Liens valides</h3><span class="pill" id="validPill">0</span><button class="copy" id="copyAll">Tout copier</button></div><div class="list" id="validList"><div class="empty">Les liens confirmés apparaîtront ici.</div></div></div>
+ <div class="result-card invalid"><div class="result-head"><h3>❌ Liens invalides</h3><span class="pill" id="invalidPill">0</span></div><div class="list" id="invalidList"><div class="empty">Aucun lien invalide.</div></div></div>
+ <div class="result-card unknown" style="grid-column:1/-1"><div class="result-head"><h3>⚠️ Vérification impossible</h3><span class="pill" id="unknownPill">0</span></div><div class="list" id="unknownList"><div class="empty">Aucune erreur pour le moment.</div></div></div>
+</section>
+<p class="notice"><b>À savoir :</b> le site ne réclame jamais les promotions et n’utilise aucun compte Discord. « Valide » signifie que l’API publique de Discord a reconnu le code et n’a signalé ni expiration ni épuisement. Cela ne garantit pas que ton compte soit éligible. Une limitation, un refus ou une réponse ambiguë est classé « Vérification impossible ».</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let results={valid:[],invalid:[],unknown:[]},busy=false;
+function resetResults(){results={valid:[],invalid:[],unknown:[]};['validList','invalidList','unknownList'].forEach((id,i)=>$(id).innerHTML='<div class="empty">'+['Les liens confirmés apparaîtront ici.','Aucun lien invalide.','Aucune erreur pour le moment.'][i]+'</div>');updateStats(0,0)}
+function updateStats(total,done=0){$('total').textContent=done;$('validN').textContent=results.valid.length;$('invalidN').textContent=results.invalid.length;$('unknownN').textContent=results.unknown.length;$('validPill').textContent=results.valid.length;$('invalidPill').textContent=results.invalid.length;$('unknownPill').textContent=results.unknown.length;$('bar').style.width=(total?done/total*100:0)+'%';$('pct').textContent=(total?Math.round(done/total*100):0)+' %';$('state').textContent=busy?`Vérification : ${done}/${total}`:'Analyse terminée';$('export').disabled=!results.valid.length;$('copyAll').disabled=!results.valid.length}
+function addResult(r){results[r.status].push(r);const id={valid:'validList',invalid:'invalidList',unknown:'unknownList'}[r.status];const list=$(id);if(list.querySelector('.empty'))list.innerHTML='';const item=document.createElement('div');item.className='item';const main=document.createElement('div');main.className='item-main';const url=document.createElement('div');url.className='url';url.textContent=r.url;const detail=document.createElement('div');detail.className='detail';detail.textContent=r.detail;main.append(url,detail);item.append(main);if(r.status==='valid'){const b=document.createElement('button');b.className='copy';b.textContent='Copier';b.onclick=()=>copy(r.url);item.append(b)}list.append(item)}
+async function copy(s){try{await navigator.clipboard.writeText(s);$('state').textContent='Copié !'}catch{$('state').textContent='Copie non autorisée par le navigateur.'}}
+$('copyAll').onclick=()=>copy(results.valid.map(x=>x.url).join('\n'));
+$('export').onclick=()=>{const blob=new Blob([results.valid.map(x=>x.url).join('\n')+'\n'],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='liens_discord_valides.txt';a.click();URL.revokeObjectURL(a.href)};
+$('clear').onclick=()=>{$('input').value='';resetResults();$('bar').style.width='0%';$('pct').textContent='0 %';$('state').textContent='En attente'};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!f.name.toLowerCase().endsWith('.txt')){alert('Choisis un fichier TXT.');return}$('input').value=await f.text();$('state').textContent='Fichier importé : '+f.name;e.target.value=''};
+$('start').onclick=async()=>{if(busy)return;const text=$('input').value;if(!text.trim()){alert('Colle d’abord tes liens.');return}busy=true;$('start').disabled=true;resetResults();$('state').textContent='Connexion à Discord…';let total=0,done=0;try{const res=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!res.ok)throw new Error('Erreur serveur HTTP '+res.status);const reader=res.body.getReader(),decoder=new TextDecoder();let buffer='';while(true){const {value,done:ended}=await reader.read();if(ended)break;buffer+=decoder.decode(value,{stream:true});const lines=buffer.split('\n');buffer=lines.pop();for(const line of lines){if(!line.trim())continue;const msg=JSON.parse(line);if(msg.type==='start'){total=msg.total;if(total===0)$('state').textContent='Aucun lien promos.discord.gg détecté.'}else if(msg.type==='result'){done=msg.completed;addResult(msg.result);updateStats(total,done)}else if(msg.type==='done'){updateStats(total,done)}}}}catch(err){$('state').textContent='Erreur : '+err.message}else{busy=false;$('start').disabled=false;if(total===0){$('state').textContent='Aucun lien promos.discord.gg détecté.'}else $('state').textContent=`Terminé : ${done} lien(s) analysé(s)`;updateStats(total,done);return}busy=false;$('start').disabled=false};
+resetResults();
+</script></body></html>
